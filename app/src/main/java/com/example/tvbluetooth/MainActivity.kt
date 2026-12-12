@@ -108,7 +108,7 @@ class MainActivity : AppCompatActivity() {
 
         devices[device.address] = device
         adapter.clear()
-        adapter.addAll(devices.values.map { "${it.name ?: \"Unknown device\"}\n${it.address}" })
+        adapter.addAll(devices.values.map { "${it.name ?: "Unknown device"}\n${it.address}" })
         adapter.notifyDataSetChanged()
     }
 
@@ -157,7 +157,7 @@ class MainActivity : AppCompatActivity() {
         )
         bluetooth.startDiscovery()
         status.text = "Scanning..."
-        rootWindowDecorView.postDelayed({
+        window.decorView.postDelayed({
             bluetooth.cancelDiscovery()
             status.text = if (devices.isEmpty()) "No devices found" else "${devices.size} device(s) found"
             try {
